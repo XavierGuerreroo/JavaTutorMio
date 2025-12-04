@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problema 2.14 - Costo Total del Paciente</title>
+  <link rel="stylesheet" href="../assets/styles_desc.css">
+</head>
+
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Problema 2.14</h1>
+      <p class="subtitle">Costo total del paciente</p>
+    </header>
+
+    <main class="exercises-main">
+      <article class="exercise-card">
+        <header class="exercise-header">
+          <span class="exercise-badge">Problema</span>
+          <h2>Cálculo del costo total de hospitalización</h2>
+        </header>
+
+        <section class="exercise-main">
+          <p class="exercise-description">
+            En un hospital se ha realizado un estudio sobre los pacientes registrados durante los últimos 
+            diez años, con el propósito de aproximar los costos de internación por paciente. 
+            Se obtuvo un costo promedio diario según el tipo de enfermedad que aqueja al paciente. 
+            Además, se determinó que, en promedio, todos los pacientes con edad entre 
+            <code>14</code> y <code>22</code> años implican un costo adicional del <strong>10 %</strong>.  
+            La siguiente tabla expresa los costos diarios según el tipo de enfermedad.
+          </p>
+
+          <h3>Diagrama de flujo</h3>
+          <img src="../assets/diagramas/diagrama2_14.png" alt="Diagrama de flujo del Problema 2.14" 
+               style="max-width:100%; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+
+          <h3>Tabla de costos diarios</h3>
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Tipo de enfermedad</th>
+                <th>Costo / Paciente / Día</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>25</td></tr>
+              <tr><td>2</td><td>16</td></tr>
+              <tr><td>3</td><td>20</td></tr>
+              <tr><td>4</td><td>32</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Datos del problema</h3>
+          <ul>
+            <li><code>TIPOENF</code>: variable entera que representa el tipo de enfermedad del paciente.</li>
+            <li><code>EDAD</code>: variable entera que indica la edad del paciente.</li>
+            <li><code>DIAS</code>: variable entera que indica el número de días que el paciente estuvo hospitalizado.</li>
+          </ul>
+
+          <h3>Código representativo en Java</h3>
+          <pre><code class="code-block">
+// src/Problema2_14.java
+public class Problema2_14 {
+    public static double calcularCostoTotal(int tipoEnf, int edad, int dias) {
+        double costoDia = 0;
+
+        if (tipoEnf == 1) costoDia = 25;
+        else if (tipoEnf == 2) costoDia = 16;
+        else if (tipoEnf == 3) costoDia = 20;
+        else if (tipoEnf == 4) costoDia = 32;
+
+        double costoTot = dias * costoDia;
+
+        if (edad >= 14 && edad <= 22)
+            costoTot = costoTot * 1.10;
+
+        return costoTot;
+    }
+
+    public static void main(String[] args) {
+        int tipo = 3, edad = 18, dias = 5;
+        double total = calcularCostoTotal(tipo, edad, dias);
+        System.out.println("Costo total: " + total);
+    }
+}
+          </code></pre>
+
+          <p>
+            Este programa determina el costo total de hospitalización según las condiciones indicadas. 
+            Aplica un incremento del 10 % si la edad del paciente está entre 14 y 22 años.
+          </p>
+        </section>
+
+        <footer class="page-footer buttons-nav">
+          <a href="ejemplo2_10.html"> Ejercicio anterior</a>
+          <a href="../main_desc.html"> Volver al índice</a>
+          <a href="problema3_11.html"> Siguiente ejercicio</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

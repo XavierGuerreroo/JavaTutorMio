@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problema 4.11 - Mezcla de arreglos de países de América</title>
+  <link rel="stylesheet" href="../assets/styles_desc.css">
+</head>
+
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Problema 4.11</h1>
+      <p class="subtitle">Mezcla alfabética de los países de América</p>
+    </header>
+
+    <article class="exercise-card">
+      <h2>Descripción</h2>
+      <p class="exercise-description">
+        Se tienen tres arreglos: <code>SUR</code>, <code>CENTRO</code> y <code>NORTE</code>, 
+        que almacenan los nombres de los países del Sur, Centro y Norteamérica respectivamente.  
+        Los tres arreglos están ordenados alfabéticamente.
+      </p>
+      <p>
+        Se debe escribir un algoritmo que mezcle los tres arreglos anteriores formando un cuarto arreglo 
+        llamado <code>AMERICA</code>, en el cual aparezcan los nombres de todos los países del continente 
+        ordenados alfabéticamente.
+      </p>
+
+      <h3>Datos del problema</h3>
+      <p><code>SUR[1..TPS]</code>, <code>CENTRO[1..TPC]</code>, <code>NORTE[1..TPN]</code></p>
+
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Variable</th>
+            <th>Rango</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>TPS</td><td>1 ≤ TPS ≤ 30</td></tr>
+          <tr><td>TPC</td><td>1 ≤ TPC ≤ 30</td></tr>
+          <tr><td>TPN</td><td>1 ≤ TPN ≤ 30</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>Donde:</strong></p>
+      <ul>
+        <li><code>SUR</code>, <code>CENTRO</code> y <code>NORTE</code> son arreglos unidimensionales de tipo cadena de caracteres que almacenan los nombres de los países de América del Sur, Centro y Norte respectivamente.</li>
+      </ul>
+
+      <h3>Diagramas de flujo</h3>
+      <img src="../assets/diagramas/diagramap4_11_1.png" alt="Parte 1" class="exercise-image">
+      <img src="../assets/diagramas/diagramap4_11_2.png" alt="Parte 2" class="exercise-image">
+      <img src="../assets/diagramas/diagramap4_11_3.png" alt="Parte 3" class="exercise-image">
+      <img src="../assets/diagramas/diagramap4_11_4.png" alt="Parte 4" class="exercise-image">
+      <img src="../assets/diagramas/diagramap4_11_5.png" alt="Parte 5" class="exercise-image">
+      <img src="../assets/diagramas/diagramap4_11_6.png" alt="Parte 6" class="exercise-image">
+
+      <h3>Código Java</h3>
+      <pre class="code-block">
+// src/Problema4_11.java
+import java.util.Arrays;
+
+public class Problema4_11 {
+
+    public static String[] mezclarArreglos(String[] sur, String[] centro, String[] norte) {
+        int total = sur.length + centro.length + norte.length;
+        String[] america = new String[total];
+
+        int index = 0;
+        for (String pais : sur) america[index++] = pais;
+        for (String pais : centro) america[index++] = pais;
+        for (String pais : norte) america[index++] = pais;
+
+        Arrays.sort(america); // Ordena alfabéticamente
+        return america;
+    }
+
+    public static void main(String[] args) {
+        String[] SUR = {"Argentina", "Bolivia", "Brasil", "Chile"};
+        String[] CENTRO = {"Belice", "Costa Rica", "El Salvador", "Guatemala"};
+        String[] NORTE = {"Canadá", "Estados Unidos", "México"};
+
+        String[] AMERICA = mezclarArreglos(SUR, CENTRO, NORTE);
+
+        System.out.println("Países del continente americano ordenados alfabéticamente:");
+        for (String pais : AMERICA)
+            System.out.println(pais);
+    }
+}
+      </pre>
+
+      <h3>Resultado esperado</h3>
+      <div class="tip-box">
+        <strong>Salida esperada:</strong><br>
+        Argentina<br>
+        Belice<br>
+        Bolivia<br>
+        Brasil<br>
+        Canadá<br>
+        Chile<br>
+        Costa Rica<br>
+        El Salvador<br>
+        Estados Unidos<br>
+        Guatemala<br>
+        México
+      </div>
+
+      <p>
+        Este programa combina los tres arreglos unidimensionales de cadenas (<code>SUR</code>, <code>CENTRO</code> y <code>NORTE</code>) 
+        en uno solo llamado <code>AMERICA</code>, y utiliza el método <code>Arrays.sort()</code> 
+        para ordenarlos alfabéticamente.  
+        De esta forma, se obtiene una lista completa y ordenada de los países de América.
+      </p>
+
+      <footer class="page-footer buttons-nav">
+        <a href="ejemplo4_8.html">Ejercicio anterior</a>
+        <a href="../main_desc.html">Volver al índice</a>
+        <a href="ps1_11.html">Siguiente práctica</a>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
