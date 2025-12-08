@@ -1,0 +1,15 @@
+digraph DiagramaFlujo_1_10 {
+    rankdir=TB;
+    node [fontname="Arial"];
+
+    inicio   [label="INICIO", shape=egg];
+    entrada  [label="NOM, PES, LON", shape=parallelogram];
+    proceso  [label="PESKIL <- PES * 1000\nLONMET <- LON * 0.3047", shape=rectangle];
+    salida   [label="NOM, PESKIL,\nLONMET", shape=parallelogram];
+    fin      [label="FIN", shape=egg];
+
+    inicio  -> entrada;
+    entrada -> proceso;
+    proceso -> salida;
+    salida  -> fin;
+}

@@ -1,63 +1,64 @@
 package com.xavier;
 
 /**
- * Problema 3.11
+ * Problema 3.11 – Conteo y porcentaje de votos
  *
  * Instrucciones para el alumno:
  * -------------------------------------------------------------
- * Se tiene un arreglo de votos donde cada elemento representa
- * un candidato (1 a 4). El alumno debe:
+ * En una elección existen cuatro candidatos identificados con
+ * los números 1, 2, 3 y 4.
  *
- * 1) Contar cuántos votos recibió cada candidato.
- * 2) Calcular la suma total de votos.
- * 3) Calcular el porcentaje que representa cada candidato respecto al total.
+ * El programa debe:
  *
- * Los valores deben guardarse en las variables can1, can2, can3, can4,
- * sumv y por1, por2, por3, por4.
+ * 1) Contar cuántos votos obtuvo cada candidato.
+ * 2) Calcular el total de votos emitidos.
+ * 3) Calcular el porcentaje de votos de cada candidato.
+ * 4) Mostrar los resultados como indica el diagrama del libro.
  *
- * Nota:
- * - El test llamará contarVotos(votos[]) y luego verificará los getters.
- * - No debes imprimir nada, solo llenar las variables.
+ * La entrada de datos finaliza cuando aparece un 0.
  */
 public class Problema3_11 {
 
-    // Variables que el test verificará
-    private int can1, can2, can3, can4;
-    private int sumv;
-    private double por1, por2, por3, por4;
-
     /**
-     * Procesa los votos y calcula:
-     * - Cantidad por candidato
-     * - Total de votos
-     * - Porcentajes
+     * Procesa un arreglo de votos y muestra el resultado.
+     * El valor 0 indica el fin de los datos.
+     *
+     * @param votos arreglo de votos (1 a 4, termina en 0)
      */
-    public void contarVotos(int[] votos) {
+    public static void procesarVotos(int[] votos) {
 
-        // TODO 1: reiniciar contadores
-        can1 = 0;
-        can2 = 0;
-        can3 = 0;
-        can4 = 0;
+        int can1 = 0, can2 = 0, can3 = 0, can4 = 0;
 
-        // TODO 2: contar votos según números 1, 2, 3, 4
+        // Conteo de votos
+        for (int v : votos) {
+            if (v == 0) {
+                break;
+            }
 
-        // TODO 3: calcular sumv = total de votos
+            if (v == 1) can1++;
+            else if (v == 2) can2++;
+            else if (v == 3) can3++;
+            else if (v == 4) can4++;
+        }
 
-        // TODO 4: calcular porcentajes por1..por4
-        // Fórmula: (cantidad / total) * 100
+        int sumv = can1 + can2 + can3 + can4;
 
+        double por1 = (can1 * 100.0) / sumv;
+        double por2 = (can2 * 100.0) / sumv;
+        double por3 = (can3 * 100.0) / sumv;
+        double por4 = (can4 * 100.0) / sumv;
+
+        // Salida (según el diagrama del libro)
+        System.out.println("VOTO CANDIDATO 1: " + can1 + "  PORCENTAJE: " + por1);
+        System.out.println("VOTO CANDIDATO 2: " + can2 + "  PORCENTAJE: " + por2);
+        System.out.println("VOTO CANDIDATO 3: " + can3 + "  PORCENTAJE: " + por3);
+        System.out.println("VOTO CANDIDATO 4: " + can4 + "  PORCENTAJE: " + por4);
+        System.out.println("CANTIDAD VOTANTES: " + sumv);
     }
 
-    // Getters usados por el test
-    public int getCan1() { return can1; }
-    public int getCan2() { return can2; }
-    public int getCan3() { return can3; }
-    public int getCan4() { return can4; }
-    public int getSumv() { return sumv; }
-
-    public double getPor1() { return por1; }
-    public double getPor2() { return por2; }
-    public double getPor3() { return por3; }
-    public double getPor4() { return por4; }
+    // Main opcional (solo para prueba manual)
+    public static void main(String[] args) {
+        int[] votos = {1, 3, 1, 4, 2, 2, 1, 4, 1, 1, 2, 1, 3, 1, 4, 0};
+        procesarVotos(votos);
+    }
 }

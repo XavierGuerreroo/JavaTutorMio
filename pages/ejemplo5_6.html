@@ -9,62 +9,119 @@
 
 <body>
   <div class="container">
+
     <header class="page-header">
       <h1>Ejemplo 5.6</h1>
-      <p class="subtitle">Registros anidados: estructura EMPLEADO y DOMICILIO</p>
+      <p class="subtitle">Registros anidados</p>
     </header>
 
-    <article class="exercise-card">
+    <!-- ===== Tarjeta principal ===== -->
+    <article class="exercise-card highlight-blue">
+
       <h2>Descripción</h2>
-      <p>
-        Este ejemplo muestra cómo se pueden crear registros anidados en Java.
-        El registro <code>EMPLEADO</code> incluye un campo <code>DIRECCIÓN</code>,
-        que a su vez es un registro del tipo <code>DOMICILIO</code> compuesto por
-        calle, número, ciudad y país.
+
+      <p class="exercise-description">
+        Una empresa registra para cada uno de sus empleados los siguientes datos:
       </p>
 
-      <h3>Figura de referencia</h3>
-      <img src="../assets/diagramas/figura5_6.png" alt="Registros anidados" class="exercise-image">
+      <ul>
+        <li>Número (entero).</li>
+        <li>Nombre (cadena de caracteres).</li>
+        <li>Dirección:
+          <ul>
+            <li>Calle (cadena de caracteres).</li>
+            <li>Número (entero).</li>
+            <li>Ciudad (cadena de caracteres).</li>
+            <li>País (cadena de caracteres).</li>
+          </ul>
+        </li>
+        <li>Departamento (cadena de caracteres).</li>
+        <li>Nivel (entero).</li>
+        <li>Sueldo (real).</li>
+      </ul>
 
-      <h3>Código Java</h3>
+      <p class="exercise-description">
+        Para precisar el tipo del campo Dirección es necesario definir previamente un
+        registro formado por los cuatro componentes (calle, número, ciudad y país)
+        que se especifican.
+      </p>
+
       <pre class="code-block">
-public class Ejemplo5_6 {
-    static class Domicilio {
-        String calle;
-        int numero;
-        String ciudad;
-        String pais;
-    }
-
-    static class Empleado {
-        int numero;
-        String nombre;
-        Domicilio direccion;
-        String departamento;
-        int nivel;
-        double sueldo;
-    }
-}
+EMPLEADO = REGISTRO
+número: entero
+nombre: cadena de caracteres
+dirección: DOMICILIO
+departamento: cadena de caracteres
+nivel: entero
+sueldo: real
+{Fin de la definición del registro EMPLEADO}
       </pre>
 
-      <h3>Resultado esperado</h3>
-      <div class="tip-box">
-        <strong>Salida:</strong><br>
-        Empleado #1<br>
-        Nombre: Xavier Guerrero<br>
-        Dirección: Av. Hidalgo #102, Pachuca, México<br>
-        Departamento: TICs<br>
-        Nivel: 2<br>
-        Sueldo: $18500.75
-      </div>
+      <p class="exercise-description">
+        La figura 5.6 muestra la estructura de datos requerida.
+      </p>
 
-  <footer class="page-footer buttons-nav">
-  <a href="problema4_11.html"> Ejercicio anterior</a>
-  <a href="../main_desc.html"> Volver al índice</a>
-  <a href="ps1_11.html"> Siguiente práctica</a>
-</footer>
-</article>
-</div>
+      <p class="exercise-description">
+        En este caso el registro tiene un campo (dirección) que es del tipo DOMICILIO,
+        el cual es un registro de cuatro campos.
+      </p>
+
+      <p class="exercise-description">
+        Para tener acceso a los campos que a su vez son registros, en la mayoría de los
+        lenguajes se sigue la siguiente sintaxis:
+      </p>
+
+      <pre class="code-block">
+Variable_registro.id_campo₁.id_campoⱼ
+      </pre>
+
+      <p class="exercise-description">Donde:</p>
+
+      <ul>
+        <li><strong>variable_registro</strong> es una variable de tipo registro.</li>
+        <li><strong>id_campo₁</strong> es un identificador de un campo del registro (el campo es de tipo registro).</li>
+        <li><strong>id_campoⱼ</strong> es el identificador de un campo del segundo registro.</li>
+      </ul>
+
+      <p class="exercise-description">
+        Para accesar los campos del registro del ejemplo anterior, la secuencia a seguir es la siguiente:
+      </p>
+
+      <pre class="code-block">
+EMPLEADO.número
+EMPLEADO.nombre
+EMPLEADO.dirección.calle
+EMPLEADO.dirección.número
+EMPLEADO.dirección.ciudad
+EMPLEADO.dirección.país
+EMPLEADO.departamento
+EMPLEADO.nivel
+EMPLEADO.sueldo
+      </pre>
+
+      <!-- ===== Figura ===== -->
+      <h3>Figura de referencia</h3>
+
+      <figure style="text-align: center; margin-top: 15px;">
+        <img
+          src="../assets/diagramas/figura5_6.png"
+          alt="Registros anidados"
+          style="max-width: 100%; border-radius: 10px;
+                 box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+        <figcaption class="note-text">
+          Figura 5.6 – Registros anidados
+        </figcaption>
+      </figure>
+
+      <!-- ===== Navegación ===== -->
+      <footer class="page-footer buttons-nav">
+        <a href="problema4_11.html"> Ejercicio anterior</a>
+        <a href="../main_desc.html"> Volver al índice</a>
+        <a href="ps1_11.html"> Siguiente práctica</a>
+      </footer>
+
+    </article>
+
+  </div>
 </body>
 </html>
-

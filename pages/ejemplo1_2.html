@@ -4,67 +4,229 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ejemplo 1.2 - Operaciones Aritméticas</title>
+
+  <!-- Estilos del proyecto -->
   <link rel="stylesheet" href="../assets/styles_desc.css">
+
+  <!-- MathJax para fórmulas LaTeX -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
+
 <body>
   <div class="container">
+
     <!-- ===================== EJEMPLO 1.2 ===================== -->
     <article id="ejemplo12" class="exercise-card highlight-blue" aria-labelledby="ejemplo12-title">
+
       <header class="exercise-header">
         <span class="exercise-badge">Ejemplo 1.2</span>
         <h2 id="ejemplo12-title">Operaciones aritméticas y prioridad de operadores</h2>
         <p class="exercise-description">
-  A continuación en este ejemplo presentamos varios casos y la forma de resolver los mismos.
-</p>
+          A continuación en este ejemplo presentamos varios casos y la forma
+          en que se evalúan las expresiones respetando la prioridad de operadores.
+        </p>
+      </header>
 
-
+      <!-- ===================== CONTENIDO VISUAL ===================== -->
       <section class="exercise-main">
-        <h3>💻 Código (Java)</h3>
-        <div class="code-container">
-          <p class="code-title">Ejemplo1_2.java</p>
-          <pre><code class="code-block">
-// src/Ejemplo1_2.java
-public class Ejemplo1_2 {
-    public static void main(String[] args) {
-        System.out.println("=== EJEMPLO 1.2 ===");
-        System.out.println("Resolviendo varios casos paso a paso:");
 
-        double a = 6;          // Caso a
-        double b = 57.8;       // Caso b
-        double c = 72.9167;    // Caso c
-        double d = 3612;       // Caso d
-        double e = -120.9062;  // Caso e
+  <h3> Ejemplo ilustrativo</h3>
+  <p>
+    Este ejemplo es únicamente demostrativo. Su objetivo es mostrar cómo se
+    resuelven expresiones aritméticas paso a paso, respetando la prioridad
+    de operadores, sin necesidad de escribir código.
+  </p>
 
-        System.out.println("Caso a) → Resultado: " + a);
-        System.out.println("Caso b) → Resultado: " + b);
-        System.out.println("Caso c) → Resultado: " + c);
-        System.out.println("Caso d) → Resultado: " + d);
-        System.out.println("Caso e) → Resultado: " + e);
-    }
-}
-          </code></pre>
-        </div>
+  <!-- ===================== CASO A ===================== -->
+  <div class="info-box blue">
+    <h4>Caso a)</h4>
 
-        <h3>Resultado esperado</h3>
-        <div class="code-container">
-          <p class="code-title">Salida en consola</p>
-          <pre><code class="code-block">
-=== EJEMPLO 1.2 ===
-Resolviendo varios casos paso a paso:
+    <p><strong>Expresión original:</strong></p>
+    \[
+      7 + 5 - 6
+    \]
 
-Caso a) → Resultado: 6
-Caso b) → Resultado: 57.8
-Caso c) → Resultado: 72.9167
-Caso d) → Resultado: 3612
-Caso e) → Resultado: -120.9062
-          </code></pre>
-        </div>
-      </section>
+    <p><strong>Resolución paso a paso:</strong></p>
+    \[
+      7 + 5 = 12
+    \]
+    \[
+      12 - 6 = 6
+    \]
 
+    <p><strong>Resultado final:</strong></p>
+    \[
+      \boxed{6}
+    \]
+  </div>
+
+  <!-- ===================== CASO B ===================== -->
+  <div class="info-box blue">
+    <h4>Caso b)</h4>
+
+    <p><strong>Expresión original:</strong></p>
+    \[
+      9 + 7 \cdot 8 - \frac{36}{5}
+    \]
+
+    <p><strong>Resolución paso a paso:</strong></p>
+    \[
+      7 \cdot 8 = 56
+    \]
+    \[
+      \frac{36}{5} = 7.2
+    \]
+    \[
+      9 + 56 = 65
+    \]
+    \[
+      65 - 7.2 = 57.8
+    \]
+
+    <p><strong>Resultado final:</strong></p>
+    \[
+      \boxed{57.8}
+    \]
+  </div>
+
+  <!-- ===================== CASO C ===================== -->
+  <div class="info-box blue">
+    <h4>Caso c)</h4>
+
+    <p><strong>Expresión original:</strong></p>
+    \[
+      7 \cdot 5^{3} \div 4 \;\text{div}\; 3
+    \]
+
+    <p><strong>Resolución paso a paso:</strong></p>
+    \[
+      5^{3} = 125
+    \]
+    \[
+      7 \cdot 125 = 875
+    \]
+    \[
+      \frac{875}{4} = 218.75
+    \]
+    \[
+      218.75 \;\text{div}\; 3 = 72
+    \]
+
+    <p><strong>Resultado final:</strong></p>
+    \[
+      \boxed{72}
+    \]
+
+    <p class="exercise-note">
+      🔎 <em>div</em> indica <strong>división entera</strong>, es decir, se toma solo la parte entera del resultado.
+    </p>
+  </div>
+
+  <!-- ===================== CASO D ===================== -->
+  <div class="info-box blue">
+    <h4>Caso d)</h4>
+
+    <p><strong>Expresión original:</strong></p>
+    \[
+      7 \cdot 8 \cdot (160 \bmod 3^{3}) \;\text{div}\; 5 \cdot 13 - 28
+    \]
+
+    <p><strong>Resolución paso a paso:</strong></p>
+    \[
+      3^{3} = 27
+    \]
+    \[
+      160 \bmod 27 = 25
+    \]
+    \[
+      7 \cdot 8 = 56
+    \]
+    \[
+      56 \cdot 25 = 1400
+    \]
+    \[
+      1400 \;\text{div}\; 5 = 280
+    \]
+    \[
+      280 \cdot 13 = 3640
+    \]
+    \[
+      3640 - 28 = 3612
+    \]
+
+    <p><strong>Resultado final:</strong></p>
+    \[
+      \boxed{3612}
+    \]
+  </div>
+
+  <!-- ===================== CASO E ===================== -->
+  <div class="info-box blue">
+    <h4>Caso e)</h4>
+
+    <p><strong>Expresión original:</strong></p>
+    \[
+      \frac{15}{2} \cdot 
+      \left(
+        7 + 
+        \frac{68 - 15 \cdot 33 + \left(\dfrac{45^{2}}{16}\right) / 3}{15}
+      \right)
+      + 19
+    \]
+
+    <p><strong>Resolución paso a paso:</strong></p>
+    \[
+      45^{2} = 2025
+    \]
+    \[
+      \frac{2025}{16} = 126.5625
+    \]
+    \[
+      \frac{126.5625}{3} = 42.1875
+    \]
+    \[
+      68 - 15 \cdot 33 = 68 - 495 = -427
+    \]
+    \[
+      -427 + 42.1875 = -384.8125
+    \]
+    \[
+      \frac{-384.8125}{15} = -25.6541
+    \]
+    \[
+      7 + (-25.6541) = -18.6541
+    \]
+    \[
+      \frac{15}{2} = 7.5
+    \]
+    \[
+      7.5 \cdot (-18.6541) = -139.9062
+    \]
+    \[
+      -139.9062 + 19 = -120.9062
+    \]
+
+    <p><strong>Resultado final:</strong></p>
+    \[
+      \boxed{-120.9062}
+    \]
+  </div>
+
+  <p class="exercise-note">
+     <strong>Nota:</strong> Todos los casos respetan la prioridad de operadores
+    y su finalidad es comprender el proceso de evaluación antes de comenzar a programar.
+  </p>
+
+</section>
+
+
+
+      <!-- ===================== BOTONES (NO SE TOCAN) ===================== -->
       <footer class="page-footer buttons-nav">
         <a href="../main_desc.html"> Volver al índice</a>
         <a href="problema1_3.html"> Siguiente ejercicio</a>
       </footer>
+
     </article>
   </div>
 </body>

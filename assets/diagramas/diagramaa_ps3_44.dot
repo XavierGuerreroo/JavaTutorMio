@@ -1,0 +1,61 @@
+digraph PS3_44 {
+
+    rankdir=TB;
+    splines=ortho;
+    nodesep=0.3;
+    ranksep=0.5;
+
+    node [
+        fontname="Arial",
+        fontsize=15,
+        margin="0.18,0.12"
+    ];
+
+    // ===== INICIO / FIN =====
+    inicio [label="INICIO", shape=egg];
+    fin    [label="FIN", shape=egg];
+
+    // ===== ENTRADA =====
+    leerN [label="N", shape=parallelogram];
+
+    // ===== DECISIÓN INICIAL =====
+    condN [label="N > 0", shape=diamond];
+
+    error [label="\"Error\"", shape=parallelogram];
+
+    // ===== VARIABLES =====
+    i0 [label="i ← 0", shape=rectangle];
+
+    condI [label="i ≤ N", shape=diamond];
+
+    calcP [label="P1 ← N − 2 · i\nP2 ← i", shape=rectangle];
+
+    condP [label="(P2 + i) ≤ N\ny P1 ≥ P2", shape=diamond];
+
+    imprimir [label="P1, P2, i", shape=parallelogram];
+
+    actualizar [label="P1 ← P1 − 1\nP2 ← P2 + 1", shape=rectangle];
+
+    incI [label="i ← i + 1", shape=rectangle];
+
+    // ===== FLUJO PRINCIPAL =====
+    inicio -> leerN -> condN;
+
+    condN -> i0 [label="Sí"];
+    condN -> error [label="No"];
+
+    error -> fin;
+
+    i0 -> condI;
+
+    condI -> calcP [label="Sí"];
+    condI -> fin [label="No"];
+
+    calcP -> condP;
+
+    condP -> imprimir [label="Sí"];
+    imprimir -> actualizar -> condP;
+
+    condP -> incI [label="No"];
+    incI -> condI;
+}

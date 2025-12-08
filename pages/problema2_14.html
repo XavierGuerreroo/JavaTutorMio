@@ -30,17 +30,30 @@
             <code>14</code> y <code>22</code> años implican un costo adicional del <strong>10 %</strong>.  
             La siguiente tabla expresa los costos diarios según el tipo de enfermedad.
           </p>
+<h3>Diagrama de flujo</h3>
 
-          <h3>Diagrama de flujo</h3>
-          <img src="../assets/diagramas/diagrama2_14.png" alt="Diagrama de flujo del Problema 2.14" 
-               style="max-width:100%; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+<details class="diagram-toggle">
+  <summary class="btn-diagram"> Ver diagrama de flujo</summary>
+
+  <figure style="text-align: center; margin-top: 15px;">
+    <img
+      src="../assets/diagramas/diagrama_selectiva_multiple_2_14.png"
+      alt="Diagrama de flujo del Ejemplo 1.5"
+      style="max-width: 100%; border-radius: 10px;
+             box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+    <figcaption class="note-text">
+      Diagrama de flujo – Ejemplo 1.5
+    </figcaption>
+  </figure>
+</details>
+
 
           <h3>Tabla de costos diarios</h3>
           <table class="styled-table">
             <thead>
               <tr>
                 <th>Tipo de enfermedad</th>
-                <th>Costo / Paciente / Día</th>
+                <th>Costo / Paciente / Día</th>  -----
               </tr>
             </thead>
             <tbody>
@@ -58,39 +71,7 @@
             <li><code>DIAS</code>: variable entera que indica el número de días que el paciente estuvo hospitalizado.</li>
           </ul>
 
-          <h3>Código representativo en Java</h3>
-          <pre><code class="code-block">
-// src/Problema2_14.java
-public class Problema2_14 {
-    public static double calcularCostoTotal(int tipoEnf, int edad, int dias) {
-        double costoDia = 0;
-
-        if (tipoEnf == 1) costoDia = 25;
-        else if (tipoEnf == 2) costoDia = 16;
-        else if (tipoEnf == 3) costoDia = 20;
-        else if (tipoEnf == 4) costoDia = 32;
-
-        double costoTot = dias * costoDia;
-
-        if (edad >= 14 && edad <= 22)
-            costoTot = costoTot * 1.10;
-
-        return costoTot;
-    }
-
-    public static void main(String[] args) {
-        int tipo = 3, edad = 18, dias = 5;
-        double total = calcularCostoTotal(tipo, edad, dias);
-        System.out.println("Costo total: " + total);
-    }
-}
-          </code></pre>
-
-          <p>
-            Este programa determina el costo total de hospitalización según las condiciones indicadas. 
-            Aplica un incremento del 10 % si la edad del paciente está entre 14 y 22 años.
-          </p>
-        </section>
+        
 
         <footer class="page-footer buttons-nav">
           <a href="ejemplo2_10.html"> Ejercicio anterior</a>

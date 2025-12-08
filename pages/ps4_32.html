@@ -27,11 +27,31 @@
           </p>
         </header>
 
-        <section class="exercise-main">
-          <h3>Diagrama de flujo</h3>
-          <img src="../assets/diagramas/diagrama4_32.png" 
-               alt="Diagrama de flujo de la Práctica 4.32" 
-               style="max-width:100%; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.15); margin-bottom:15px;">
+     <h3>Diagrama de flujo</h3>
+
+<details class="diagram-toggle">
+  <summary class="btn-diagram">Ver diagrama de flujo</summary>
+
+  <figure style="text-align: center; margin-top: 12px; background: transparent;">
+    <img
+      src="../assets/diagramas/diagram_penultimo.png"
+      alt="Diagrama de flujo – Suma de A + Bᵀ"
+      style="
+        max-width: 480px;
+        width: 90%;
+        height: auto;
+        background-color: transparent;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        display: inline-block;
+      ">
+    <figcaption class="note-text">
+      Diagrama de flujo – Suma de la matriz A con la traspuesta de B
+    </figcaption>
+  </figure>
+</details>
+
+
 
           <h3>Datos del problema</h3>
           <ul>
@@ -39,63 +59,6 @@
             <li><code>1 &lt; M &lt; 10</code>, <code>1 &lt; N &lt; 10</code></li>
           </ul>
 
-          <h3>Ejemplo en Java</h3>
-          <div class="code-container">
-            <p class="code-title">Código (Java)</p>
-            <pre><code class="code-block">
-// src/Practica4_32.java
-public class Practica4_32 {
-    public static int[][] sumarConTraspuesta(int[][] A, int[][] B) {
-        int M = A.length;
-        int N = A[0].length;
-        int[][] R = new int[M][N];
-        
-        for (int i = 0; i < M; i++) {
-            for (int j = 0; j < N; j++) {
-                R[i][j] = A[i][j] + B[j][i];
-            }
-        }
-        return R;
-    }
-
-    public static void imprimirMatriz(int[][] R) {
-        for (int[] fila : R) {
-            for (int valor : fila) {
-                System.out.print(valor + " ");
-            }
-            System.out.println();
-        }
-    }
-}
-            </code></pre>
-          </div>
-
-          <h3>Ejemplo de ejecución</h3>
-          <pre><code>
-Entrada:
-A = [[1, 2], [3, 4]]
-B = [[5, 6], [7, 8]]
-
-Salida:
-Matriz resultante:
-6 9
-9 12
-          </code></pre>
-
-          <h3>Prueba JUnit</h3>
-          <pre><code class="code-block">
-// tests/TestPractica4_32.java
-@Test
-public void testSumaConTraspuesta() {
-    int[][] A = {{1, 2}, {3, 4}};
-    int[][] B = {{5, 6}, {7, 8}};
-    int[][] esperado = {{6, 9}, {9, 12}};
-    int[][] resultado = Practica4_32.sumarConTraspuesta(A, B);
-    for (int i = 0; i < 2; i++)
-        assertArrayEquals(esperado[i], resultado[i]);
-}
-          </code></pre>
-        </section>
 
         <footer class="page-footer buttons-nav">
           <a href="ps4_16.html"> Anterior (4.16)</a>

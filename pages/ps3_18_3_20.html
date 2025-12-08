@@ -16,61 +16,67 @@
     <main class="exercises-main">
 
       <!-- ===================== PRÁCTICA 3.18 ===================== -->
-      <article id="ps318" class="exercise-card" aria-labelledby="ps318-title">
-        <header class="exercise-header">
-          <span class="exercise-badge">Práctica 3.18</span>
-          <h2 id="ps318-title">Potencia sin usar operador de potencia</h2>
-          <p class="exercise-description">
-            Construir un algoritmo que calcule <code>base^exponente</code> sin utilizar <code>Math.pow</code>.
-            Se asume exponente entero no negativo.
-          </p>
-        </header>
+<article id="ps318" class="exercise-card" aria-labelledby="ps318-title">
+  <header class="exercise-header">
+    <span class="exercise-badge">Práctica 3.18</span>
+    <h2 id="ps318-title">Potencia sin usar operación de potencia</h2>
+    <p class="exercise-description">
+      Resolver nuevamente el problema anterior, considerando ahora que
+      <strong>no existe la operación de potencia</strong>.
+    </p>
+  </header>
 
-        <section class="exercise-main">
-          <h3>Idea</h3>
-          <ul>
-            <li>Inicializar <code>resultado = 1</code>.</li>
-            <li>Multiplicar <code>resultado</code> por la base, <code>exp</code> veces.</li>
-            <li>Si <code>exp = 0</code>, devolver <code>1</code>.</li>
-          </ul>
+  <section class="exercise-main">
 
-          <h3>Código (Java)</h3>
-          <pre><code class="code-block">
-// src/Practica3_18.java
-public class Practica3_18 {
-    public static double powNoPow(double base, int exp) {
-        if (exp == 0) return 1.0;
-        double r = 1.0;
-        for (int i = 1; i <= exp; i++) r *= base;
-        return r;
-    }
-}
-          </code></pre>
+    <h3>Descripción</h3>
 
-          <h3>Pruebas (JUnit)</h3>
-          <pre><code class="code-block">
-// tests/TestPractica3_18.java
-import org.junit.Test;
-import static org.junit.Assert.*;
+    <p>
+      En el problema PS 3.17 se calcula una función definida por tramos que
+      incluye expresiones con potencias como <code>Y⁴</code>,
+      <code>Y¹⁰</code> y <code>Y¹⁵</code>.
+    </p>
 
-public class TestPractica3_18 {
-    @Test
-    public void testBasico() {
-        assertEquals(8.0, Practica3_18.powNoPow(2.0, 3), 1e-9);
-        assertEquals(1.0, Practica3_18.powNoPow(5.0, 0), 1e-9);
-    }
-}
-          </code></pre>
-        </section>
+    <p>
+      En esta práctica se debe resolver el mismo problema, pero
+      <strong>sin utilizar operadores ni funciones de potencia</strong>.
+      Las potencias deberán calcularse mediante
+      <strong>multiplicaciones sucesivas usando estructuras repetitivas</strong>.
+    </p>
 
-        <footer class="page-footer">
-          <div class="buttons">
-            <a href="ps1_11.html">⬅ Ejercicio anterior</a>
-            <a href="../main_desc.html"> Volver al índice</a>
-            <a href="#ps319">➡ Siguiente (3.19)</a>
-          </div>
-        </footer>
-      </article>
+    <p>
+      Se reciben como datos:
+    </p>
+
+    <ul>
+      <li><strong>N</strong>: número de valores de Y que se procesarán.</li>
+      <li><strong>Y₁, Y₂, …, Yₙ</strong>: valores reales sobre los cuales se evalúa la función.</li>
+    </ul>
+
+    <p>
+      Para cada valor ingresado se debe mostrar el par
+      <code>(Yᵢ, Xᵢ)</code>, donde <code>Xᵢ</code> es el resultado obtenido
+      a partir de la función original, calculado sin usar la operación de potencia.
+    </p>
+
+    <h3>Idea general de solución</h3>
+
+    <ul>
+      <li>Inicializar una variable acumuladora con valor <code>1</code>.</li>
+      <li>Multiplicar dicha variable por la base tantas veces como indique el exponente.</li>
+      <li>Utilizar ciclos para simular el cálculo de potencias.</li>
+      <li>Aplicar la función por tramos definida en el problema anterior.</li>
+    </ul>
+
+  </section>
+
+  <footer class="page-footer">
+    <div class="buttons">
+      <a href="ps1_11.html">⬅ Ejercicio anterior</a>
+      <a href="../main_desc.html"> Volver al índice</a>
+      <a href="#ps319">➡ Siguiente (3.19)</a>
+    </div>
+  </footer>
+</article>
 
       <!-- (Luego agregaremos aquí las secciones de 3.19 y 3.20) -->
 
@@ -85,61 +91,21 @@ public class TestPractica3_18 {
     <span class="exercise-badge">Práctica 3.19</span>
     <h2 id="ps319-title">Potencia sin multiplicación ni operador de potencia</h2>
     <p class="exercise-description">
-      Calcular <code>base^exponente</code> sin utilizar <code>Math.pow</code> ni el operador <code>*</code>,
-      empleando sumas repetidas.
+      Resolver el problema anterior considerando ahora que
+      <strong>no existe la operación de potencia ni la de multiplicación</strong>.
+      El cálculo debe realizarse empleando únicamente <strong>sumas repetidas</strong>.
     </p>
   </header>
 
   <section class="exercise-main">
     <h3>Lógica del algoritmo</h3>
     <ul>
-      <li>Inicia el resultado en la base.</li>
-      <li>Para cada iteración, suma el valor acumulado tantas veces como indique la base.</li>
-      <li>Evita operaciones de potencia y multiplicación.</li>
+      <li>Si el exponente es cero, el resultado es <code>1</code>.</li>
+      <li>La potencia se calcula como multiplicaciones sucesivas.</li>
+      <li>Cada multiplicación se reemplaza por <strong>sumas repetidas</strong>.</li>
+      <li>No se permite usar el operador <code>*</code> ni funciones de potencia.</li>
     </ul>
 
-    <h3>Código (Java)</h3>
-    <pre><code class="code-block">
-// src/Practica3_19.java
-public class Practica3_19 {
-    public static int powNoMul(int base, int exp) {
-        if (exp == 0) return 1;
-        int resultado = base;
-        for (int i = 1; i < exp; i++) {
-            int suma = 0;
-            for (int j = 0; j < base; j++) {
-                suma += resultado;
-            }
-            resultado = suma;
-        }
-        return resultado;
-    }
-}
-    </code></pre>
-
-    <h3>Pruebas (JUnit)</h3>
-    <pre><code class="code-block">
-// tests/TestPractica3_19.java
-import org.junit.Test;
-import static org.junit.Assert.*;
-
-public class TestPractica3_19 {
-    @Test
-    public void testBasico() {
-        assertEquals(8, Practica3_19.powNoMul(2, 3));
-    }
-}
-    </code></pre>
-  </section>
-
-  <footer class="page-footer">
-    <div class="buttons">
-      <a href="#ps318">⬅ Anterior (3.18)</a>
-      <a href="../main_desc.html"> Volver al índice</a>
-      <a href="#ps320">➡ Siguiente (3.20)</a>
-    </div>
-  </footer>
-</article>
 
 <!-- ===================== PRÁCTICA 3.20 ===================== -->
 <article id="ps320" class="exercise-card" aria-labelledby="ps320-title">
@@ -147,46 +113,46 @@ public class TestPractica3_19 {
     <span class="exercise-badge">Práctica 3.20</span>
     <h2 id="ps320-title">Recibos de la Compañía de Luz del Centro</h2>
     <p class="exercise-description">
-      La empresa desea calcular el costo de electricidad para cada cliente y obtener el total de cobros del periodo.
+      La Compañía de Luz del Centro desea imprimir los recibos de cobro de sus clientes
+      correspondientes al último periodo, así como obtener el total de cobros realizados.
     </p>
   </header>
 
   <section class="exercise-main">
-    <h3>Lógica del problema</h3>
+
+    <h3>Descripción del problema</h3>
+    <p>
+      Para cada cliente se ingresan su nombre, dirección, registro inicial y registro final
+      del medidor eléctrico. A partir de estos datos se debe calcular el consumo en kilowatt-hora (KVH)
+      y determinar el costo correspondiente según las tarifas establecidas.
+    </p>
+
+    <h3>Reglas de cobro</h3>
     <ul>
-      <li>Leer nombre, dirección y registros inicial y final del cliente.</li>
-      <li>Calcular consumo = registro final - registro inicial.</li>
-      <li>Aplicar las reglas de cobro según el rango de consumo.</li>
-      <li>Imprimir recibo y sumar al total general.</li>
+      <li>Hasta <strong>140 KVH o menos</strong>: costo fijo de <strong>$35.00</strong>.</li>
+      <li>Los siguientes <strong>170 KVH</strong> (de 141 a 310): <strong>$0.98 por KVH</strong>.</li>
+      <li>El exceso sobre <strong>310 KVH</strong>: <strong>$0.67 por KVH</strong>.</li>
     </ul>
 
-    <h3>Código (Java)</h3>
-    <pre><code class="code-block">
-// src/Practica3_20.java
-public class Practica3_20 {
-    public static double calcularCosto(double consumo) {
-        double costo;
-        if (consumo <= 140) costo = 35;
-        else if (consumo <= 310) costo = 35 + (consumo - 140) * 0.98;
-        else costo = 35 + 170 * 0.98 + (consumo - 310) * 0.67;
-        return costo;
-    }
-}
-    </code></pre>
+    <h3>Proceso general</h3>
+    <ul>
+      <li>Leer los datos de cada cliente.</li>
+      <li>Calcular el consumo: <code>REGFIN - REGINI</code>.</li>
+      <li>Calcular el costo aplicando las reglas de cobro.</li>
+      <li>Imprimir un recibo individual para cada cliente.</li>
+      <li>Acumular el total de cobros del periodo.</li>
+      <li>Al final, imprimir el total general de cobros.</li>
+    </ul>
 
-    <h3>Pruebas (JUnit)</h3>
-    <pre><code class="code-block">
-// tests/TestPractica3_20.java
-import org.junit.Test;
-import static org.junit.Assert.*;
+    <h3>Resultados esperados</h3>
+    <p>
+      Por cada cliente se debe mostrar un recibo con su información personal,
+      consumo registrado y costo calculado, tal como se muestra en el ejemplo del libro.
+      Al finalizar el proceso se debe imprimir el total de cobros del periodo.
+    </p>
 
-public class TestPractica3_20 {
-    @Test
-    public void testCostoAlto() {
-        assertEquals(35 + 170 * 0.98 + (400 - 310) * 0.67, Practica3_20.calcularCosto(400), 1e-9);
-    }
-}
-    </code></pre>
+  </section>
+
 
     <h3>Ejemplo de salida (recibo)</h3>
     <img src="../assets/diagramas/recibo_inicial.png" alt="Recibo inicial" class="exercise-image">

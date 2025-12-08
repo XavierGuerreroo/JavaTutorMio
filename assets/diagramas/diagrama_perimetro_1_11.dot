@@ -1,0 +1,18 @@
+digraph Perimetro_Triangulo {
+    rankdir=TB;
+    node [fontname="Consolas", fontsize=12];
+
+    Inicio   [shape=oval, label="Inicio"];
+    Leer     [shape=parallelogram, label="Ingresar X1, Y1, X2, Y2, X3, Y3"];
+
+    CalcD12  [shape=rectangle, label="D12 = sqrt((X1 - X2)^2 + (Y1 - Y2)^2)"];
+    CalcD23  [shape=rectangle, label="D23 = sqrt((X2 - X3)^2 + (Y2 - Y3)^2)"];
+    CalcD31  [shape=rectangle, label="D31 = sqrt((X3 - X1)^2 + (Y3 - Y1)^2)"];
+
+    Perimetro [shape=rectangle, label="Perimetro = D12 + D23 + D31"];
+
+    Mostrar  [shape=egg, label="Mostrar Perimetro"];
+    Fin      [shape=oval, label="Fin"];
+
+    Inicio -> Leer -> CalcD12 -> CalcD23 -> CalcD31 -> Perimetro -> Mostrar -> Fin;
+}

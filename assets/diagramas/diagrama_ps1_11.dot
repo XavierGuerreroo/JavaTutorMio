@@ -1,0 +1,57 @@
+digraph DiagramaPS1_11 {
+
+  rankdir=TB;
+  splines=ortho;
+
+  graph [
+    dpi=300,
+    ranksep=1.2,
+    nodesep=0.9
+  ];
+
+  node [
+    fontname="Arial",
+    fontsize=12,
+    margin="0.25,0.15"
+  ];
+
+  edge [
+    fontname="Arial",
+    fontsize=11
+  ];
+
+  // Inicio y Fin
+  inicio [label="INICIO", shape=egg];
+  fin    [label="FIN", shape=egg];
+
+  // Entrada de datos
+  entrada [
+    label="Leer:\nX1, Y1\nX2, Y2\nX3, Y3",
+    shape=parallelogram
+  ];
+
+  // Procesos
+  d12 [label="D12 ← √((X1−X2)² + (Y1−Y2)²)", shape=box];
+  d23 [label="D23 ← √((X2−X3)² + (Y2−Y3)²)", shape=box];
+  d31 [label="D31 ← √((X3−X1)² + (Y3−Y1)²)", shape=box];
+
+  perimetro [
+    label="PER ← D12 + D23 + D31",
+    shape=box
+  ];
+
+  // Salida
+  salida [
+    label="Escribir:\n\"Perímetro =\", PER",
+    shape=parallelogram
+  ];
+
+  // Flujo
+  inicio -> entrada;
+  entrada -> d12;
+  d12 -> d23;
+  d23 -> d31;
+  d31 -> perimetro;
+  perimetro -> salida;
+  salida -> fin;
+}

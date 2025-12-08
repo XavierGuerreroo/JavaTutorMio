@@ -57,55 +57,9 @@
       <img src="../assets/diagramas/diagramap4_11_5.png" alt="Parte 5" class="exercise-image">
       <img src="../assets/diagramas/diagramap4_11_6.png" alt="Parte 6" class="exercise-image">
 
-      <h3>Código Java</h3>
-      <pre class="code-block">
-// src/Problema4_11.java
-import java.util.Arrays;
+      
 
-public class Problema4_11 {
-
-    public static String[] mezclarArreglos(String[] sur, String[] centro, String[] norte) {
-        int total = sur.length + centro.length + norte.length;
-        String[] america = new String[total];
-
-        int index = 0;
-        for (String pais : sur) america[index++] = pais;
-        for (String pais : centro) america[index++] = pais;
-        for (String pais : norte) america[index++] = pais;
-
-        Arrays.sort(america); // Ordena alfabéticamente
-        return america;
-    }
-
-    public static void main(String[] args) {
-        String[] SUR = {"Argentina", "Bolivia", "Brasil", "Chile"};
-        String[] CENTRO = {"Belice", "Costa Rica", "El Salvador", "Guatemala"};
-        String[] NORTE = {"Canadá", "Estados Unidos", "México"};
-
-        String[] AMERICA = mezclarArreglos(SUR, CENTRO, NORTE);
-
-        System.out.println("Países del continente americano ordenados alfabéticamente:");
-        for (String pais : AMERICA)
-            System.out.println(pais);
-    }
-}
-      </pre>
-
-      <h3>Resultado esperado</h3>
-      <div class="tip-box">
-        <strong>Salida esperada:</strong><br>
-        Argentina<br>
-        Belice<br>
-        Bolivia<br>
-        Brasil<br>
-        Canadá<br>
-        Chile<br>
-        Costa Rica<br>
-        El Salvador<br>
-        Estados Unidos<br>
-        Guatemala<br>
-        México
-      </div>
+      
 
       <p>
         Este programa combina los tres arreglos unidimensionales de cadenas (<code>SUR</code>, <code>CENTRO</code> y <code>NORTE</code>) 
@@ -117,7 +71,7 @@ public class Problema4_11 {
       <footer class="page-footer buttons-nav">
         <a href="ejemplo4_8.html">Ejercicio anterior</a>
         <a href="../main_desc.html">Volver al índice</a>
-        <a href="ps1_11.html">Siguiente práctica</a>
+        <a href="ejemplo5_6.html">Siguiente</a>
       </footer>
     </article>
   </div>

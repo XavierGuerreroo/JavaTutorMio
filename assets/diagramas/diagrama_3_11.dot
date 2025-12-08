@@ -1,0 +1,80 @@
+digraph Diagrama3_11 {
+
+    rankdir=TB;
+    splines=ortho;
+
+    graph [
+        dpi=300,
+        ranksep=1.2,
+        nodesep=0.8
+    ];
+
+    node [
+        fontname="Arial",
+        fontsize=12,
+        margin="0.25,0.15"
+    ];
+
+    // Inicio y fin
+    inicio [label="INICIO", shape=egg];
+    fin    [label="FIN", shape=egg];
+
+    // Inicialización
+    init [label="CAN1 ← 0   CAN2 ← 0\nCAN3 ← 0   CAN4 ← 0", shape=box];
+
+    // Entrada
+    leerVoto1 [label="VOTO", shape=parallelogram];
+
+    // Condición ciclo
+    condCiclo [label="VOTO ≠ 0", shape=diamond];
+
+    // Selección múltiple
+    selVoto [label="VOTO", shape=diamond];
+
+    c1 [label="CAN1 ← CAN1 + 1", shape=box];
+    c2 [label="CAN2 ← CAN2 + 1", shape=box];
+    c3 [label="CAN3 ← CAN3 + 1", shape=box];
+    c4 [label="CAN4 ← CAN4 + 1", shape=box];
+
+    unir [shape=point, width=0.1, label=""];
+
+    leerVoto2 [label="VOTO", shape=parallelogram];
+
+    // Cálculos finales
+    calc [label="SUMV ← CAN1 + CAN2 + CAN3 + CAN4\n\
+POR1 ← (CAN1 / SUMV) * 100\n\
+POR2 ← (CAN2 / SUMV) * 100\n\
+POR3 ← (CAN3 / SUMV) * 100\n\
+POR4 ← (CAN4 / SUMV) * 100", shape=box];
+
+    // Salida
+    salida [label="\"VOTO CANDIDATO1:\", CAN1, \"PORCENTAJE:\", POR1\n\
+\"VOTO CANDIDATO2:\", CAN2, \"PORCENTAJE:\", POR2\n\
+\"VOTO CANDIDATO3:\", CAN3, \"PORCENTAJE:\", POR3\n\
+\"VOTO CANDIDATO4:\", CAN4, \"PORCENTAJE:\", POR4\n\
+\"CANTIDAD VOTANTES:\", SUMV", shape=parallelogram];
+
+    // Flujo
+    inicio -> init;
+    init -> leerVoto1;
+    leerVoto1 -> condCiclo;
+
+    condCiclo -> selVoto [label="Sí"];
+    condCiclo -> calc    [label="No"];
+
+    selVoto -> c1 [label="1"];
+    selVoto -> c2 [label="2"];
+    selVoto -> c3 [label="3"];
+    selVoto -> c4 [label="4"];
+
+    c1 -> unir;
+    c2 -> unir;
+    c3 -> unir;
+    c4 -> unir;
+
+    unir -> leerVoto2;
+    leerVoto2 -> condCiclo;
+
+    calc -> salida;
+    salida -> fin;
+}

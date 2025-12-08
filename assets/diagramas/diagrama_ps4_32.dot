@@ -1,0 +1,40 @@
+digraph PS4_32 {
+  rankdir=TB;
+  node [fontname="Arial", fontsize=12, style=rounded];
+
+  inicio   [label="INICIO", shape=egg];
+  leerMN   [label="Leer M, N"];
+  validar  [label="¿1 < M < 10\n1 < N < 10?", shape=diamond];
+  leerA    [label="Leer matriz A[M][N]"];
+  leerB    [label="Leer matriz B[N][M]"];
+  initI    [label="i ← 0"];
+  condI    [label="¿i < M?", shape=diamond];
+  initJ    [label="j ← 0"];
+  condJ    [label="¿j < N?", shape=diamond];
+  trans    [label="BT[i][j] ← B[j][i]"];
+  suma     [label="C[i][j] ← A[i][j] + BT[i][j]"];
+  incJ     [label="j ← j + 1"];
+  incI     [label="i ← i + 1"];
+  imprimir [label="Imprimir matriz C"];
+  fin      [label="FIN", shape=egg];
+
+  inicio -> leerMN -> validar;
+  validar -> leerA [label="Sí"];
+  validar -> leerMN [label="No"];
+
+  leerA -> leerB -> initI;
+  initI -> condI;
+  condI -> initJ [label="Sí"];
+  condI -> imprimir [label="No"];
+
+  initJ -> condJ;
+  condJ -> trans [label="Sí"];
+  condJ -> incI [label="No"];
+
+  trans -> suma -> incJ;
+  incJ -> condJ;
+
+  incI -> condI;
+
+  imprimir -> fin;
+}

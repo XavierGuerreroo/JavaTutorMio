@@ -1,0 +1,70 @@
+digraph Practica4_16 {
+    rankdir=TB;
+    node [style=rounded, fontname="Arial"];
+
+    Inicio [shape=oval, label="Inicio"];
+
+    LeerN [
+        shape=parallelogram,
+        label="Leer N"
+    ];
+
+    ValidarN [
+        shape=diamond,
+        label="¿1 < N < 50?"
+    ];
+
+    Error [
+        shape=parallelogram,
+        label="Mostrar mensaje\nde error"
+    ];
+
+    LeerMatriz [
+        shape=parallelogram,
+        label="Leer matriz\nA[N][N]"
+    ];
+
+    InitI [
+        shape=rectangle,
+        label="i = 1"
+    ];
+
+    CondI [
+        shape=diamond,
+        label="¿i ≤ N?"
+    ];
+
+    Imprimir [
+        shape=egg,
+        label="Imprimir\nA[i][i]",
+        fontsize=12,
+        width=1.8,
+        height=1.1
+    ];
+
+    Incrementar [
+        shape=rectangle,
+        label="i = i + 1"
+    ];
+
+    Fin [
+        shape=oval,
+        label="Fin"
+    ];
+
+    Inicio -> LeerN;
+    LeerN -> ValidarN;
+
+    ValidarN -> LeerMatriz [label="Sí"];
+    ValidarN -> Error [label="No"];
+    Error -> Fin;
+
+    LeerMatriz -> InitI;
+    InitI -> CondI;
+
+    CondI -> Imprimir [label="Sí"];
+    Imprimir -> Incrementar;
+    Incrementar -> CondI;
+
+    CondI -> Fin [label="No"];
+}

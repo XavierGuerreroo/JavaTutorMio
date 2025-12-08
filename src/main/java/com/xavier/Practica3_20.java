@@ -3,70 +3,81 @@ package com.xavier;
 import java.util.Scanner;
 
 /**
- * Práctica 3.20 - Cálculo del costo por consumo eléctrico.
- *
- * Reglas:
- *  - Si el consumo es ≤ 140 KVH → costo fijo $35.
- *  - De 141 a 310 KVH → cada KVH adicional cuesta $0.98.
- *  - Más de 310 KVH → cada KVH extra cuesta $0.67.
+ * Práctica 3.20 – Recibos de la Compañía de Luz del Centro
  *
  * Instrucciones para el alumno:
  * --------------------------------------------------------
- * 1. Implementar el método calcularCosto() con base en las reglas anteriores.
- * 2. El método debe recibir el consumo total y retornar el costo.
- * 3. Completar el main para leer datos del usuario y mostrar recibos.
+ * 1. Calcular el consumo en KVH.
+ * 2. Determinar el costo según los rangos del libro.
+ * 3. Imprimir un recibo por cliente.
+ * 4. Acumular el total de cobros del período.
  */
 public class Practica3_20 {
 
     /**
-     * Calcula el costo total según el consumo.
+     * Calcula el costo según el consumo en KVH.
      *
-     * @param consumo consumo total en KVH
+     * @param consumo consumo de energía
      * @return costo a pagar
      */
     public static double calcularCosto(double consumo) {
+        double costo;
 
-        // TODO: implementar los 3 casos especificados arriba.
-        //       if (consumo <= 140) { ... }
-        //       else if (consumo <= 310) { ... }
-        //       else { ... }
+        if (consumo <= 140) {
+            costo = 35.0;
+        } else if (consumo <= 310) {
+            costo = 35.0 + (consumo - 140) * 0.98;
+        } else {
+            costo = 35.0 + 170 * 0.98 + (consumo - 310) * 0.67;
+        }
 
-        return 0; // <-- cambiar cuando el alumno lo implemente
+        return costo;
+    }
+
+    /**
+     * Genera el recibo de un cliente en texto.
+     */
+    public static String generarRecibo(String nombre, String direccion,
+                                       double regIni, double regFin) {
+
+        double consumo = regFin - regIni;
+        double costo = calcularCosto(consumo);
+
+        return
+            "COMPAÑÍA DE LUZ DEL CENTRO\n" +
+            nombre + "\n" +
+            direccion + "\n" +
+            "Consumo: " + consumo + " KVH\n" +
+            "Costo: $" + String.format("%.2f", costo) + "\n";
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        double total = 0;
 
-        // TODO: inicializar variable para acumular total de cobros del periodo
-        // double totalCobros = 0;
+        while (true) {
+            System.out.print("Nombre (n para salir): ");
+            String nombre = sc.nextLine();
+            if (nombre.equalsIgnoreCase("n")) break;
 
-        System.out.println("Compañía de Luz del Centro");
-        System.out.println("============================");
+            System.out.print("Dirección: ");
+            String direccion = sc.nextLine();
 
-        String continuar;
+            System.out.print("Registro inicial: ");
+            double regIni = sc.nextDouble();
 
-        do {
-            // TODO: pedir al usuario:
-            //  - Nombre del cliente
-            //  - Dirección
-            //  - Registro inicial (KVH)
-            //  - Registro final (KVH)
+            System.out.print("Registro final: ");
+            double regFin = sc.nextDouble();
+            sc.nextLine(); // limpiar buffer
 
-            // TODO: calcular el consumo: consumo = regFin - regIni
+            String recibo = generarRecibo(nombre, direccion, regIni, regFin);
+            System.out.println(recibo);
 
-            // TODO: llamar a calcularCosto(consumo)
+            double consumo = regFin - regIni;
+            total += calcularCosto(consumo);
+        }
 
-            // TODO: mostrar recibo formateado
-
-            // TODO: actualizar totalCobros
-
-            // TODO: preguntar si desea ingresar otro cliente
-            continuar = "n"; // <-- modificar cuando el alumno complete interacción
-
-        } while (continuar.equalsIgnoreCase("s"));
-
-        // TODO: mostrar total de cobros del periodo
-
+        System.out.println("Total del periodo: $" + String.format("%.2f", total));
         sc.close();
     }
 }

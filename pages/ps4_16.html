@@ -28,54 +28,54 @@
             <li><code>1 &lt; N &lt; 50</code></li>
           </ul>
 
-          <h3>Lógica</h3>
-          <p>
-            Para mostrar la diagonal principal, basta recorrer la matriz con un solo índice <code>i</code> 
-            e imprimir <code>A[i][i]</code> para cada fila.
-          </p>
+          <h3>Indicaciones</h3>
+<p>
+  Este ejercicio <strong>debe resolverse obligatoriamente</strong> mediante un 
+  <strong>diagrama de flujo</strong>, tal como se solicita en el enunciado.
+  No se requiere escribir código en Java en esta práctica.
+</p>
 
-      <img src="../assets/diagramas/diagramap4_11_6.png" alt="Diagrama de flujo de la Práctica 4.16" 
-     style="max-width:100%; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+<p>
+  El objetivo es identificar el patrón de acceso a la <strong>diagonal principal</strong>
+  de una matriz cuadrada, comprendiendo que dichos elementos cumplen la condición
+  <code>fila = columna</code>.
+</p>
+
+<p>
+  El diagrama debe mostrar claramente:
+</p>
+<ul>
+  <li>La lectura del tamaño <code>N</code>.</li>
+  <li>La lectura de los elementos de la matriz.</li>
+  <li>El recorrido de la diagonal principal.</li>
+  <li>La impresión de los valores <code>A[i][i]</code>.</li>
+</ul>
+
+    <h3>Diagrama de flujo</h3>
+
+<details class="diagram-toggle">
+  <summary class="btn-diagram">Ver diagrama de flujo</summary>
+
+  <figure style="text-align: center; margin-top: 12px;">
+    <img
+      src="../assets/diagramas/practica_4_16_diagrama.png"
+      alt="Diagrama de flujo de la Práctica 4.16"
+      style="
+        max-width: 480px;
+        width: 90%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      ">
+    <figcaption class="note-text">
+      Diagrama de flujo – Práctica 4.16
+    </figcaption>
+  </figure>
+</details>
 
 
 
-          <h3>Código representativo en Java</h3>
-          <pre><code class="code-block">
-// src/Practica4_16.java
-public class Practica4_16 {
-    public static void imprimirDiagonal(double[][] A, int N) {
-        System.out.println("Diagonal principal de la matriz:");
-        for (int i = 0; i < N; i++) {
-            System.out.print(A[i][i] + " ");
-        }
-    }
-}
-          </code></pre>
 
-          <h3>Ejemplo de entrada y salida</h3>
-          <pre><code class="code-block">
-Entrada:
-N = 3
-Matriz:
-1 2 3
-4 5 6
-7 8 9
-
-Salida:
-Diagonal principal: 1 5 9
-          </code></pre>
-
-          <h3>Prueba JUnit</h3>
-          <pre><code class="code-block">
-// tests/TestPractica4_16.java
-@Test
-public void testDiagonalCorrecta() {
-    double[][] A = {{1,2,3},{4,5,6},{7,8,9}};
-    double[] esperada = {1,5,9};
-    // Asserciones para verificar los valores
-}
-          </code></pre>
-        </section>
 
        <footer class="page-footer buttons-nav">
   <a href="ps3_44.html"> Ejercicio anterior</a>

@@ -1,0 +1,44 @@
+digraph diagram_penultimo {
+
+    rankdir=TB;
+    splines=ortho;
+
+    // ==== CONFIGURACIÓN GENERAL ====
+    graph [
+        dpi=300,
+        bgcolor="transparent",
+        ranksep=1.2,
+        nodesep=0.9
+    ];
+
+    node [
+        fontname="Arial",
+        fontsize=14,
+        shape=box,
+        margin="0.4,0.25"
+    ];
+
+    edge [
+        arrowsize=0.8
+    ];
+
+    // ==== NODOS ====
+    inicio [label="INICIO", shape=egg];
+
+    entrada [label="Leer M, N\nLeer matrices A y B", shape=parallelogram];
+
+    proceso1 [label="Calcular la traspuesta de B\nBT[j][i] = B[i][j]"];
+
+    proceso2 [label="Sumar matrices\nC[i][j] = A[i][j] + BT[i][j]"];
+
+    salida [label="Imprimir matriz C", shape=parallelogram];
+
+    fin [label="FIN", shape=egg];
+
+    // ==== FLUJO ====
+    inicio -> entrada;
+    entrada -> proceso1;
+    proceso1 -> proceso2;
+    proceso2 -> salida;
+    salida -> fin;
+}
