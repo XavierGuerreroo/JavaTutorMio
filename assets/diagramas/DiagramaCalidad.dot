@@ -1,0 +1,59 @@
+digraph DiagramaCalidad {
+
+    rankdir=TB;
+    bgcolor="white";
+
+    graph [
+        dpi=300,
+        fontname="Arial"
+    ];
+
+    node [
+        fontname="Arial",
+        fontsize=14,
+        color="black"
+    ];
+
+    edge [
+        color="black",
+        arrowhead="normal"
+    ];
+
+    // ===== INICIO =====
+    Inicio [
+        shape=egg,
+        label="INICIO",
+        fontsize=16
+    ];
+
+    // ===== ENTRADA =====
+    Entrada [
+        shape=parallelogram,
+        label="Leer NOM, PES, LON"
+    ];
+
+    // ===== PROCESO =====
+    Proceso [
+        shape=box,
+        label="PESKIL ← PES × 1000\nLONMET ← LON × 0.3047"
+    ];
+
+    // ===== SALIDA =====
+    Salida [
+        shape=parallelogram,
+        label="Imprimir NOM,\nPESKIL,\nLONMET"
+    ];
+
+    // ===== FIN =====
+    Fin [
+        shape=egg,
+        label="FIN",
+        fontsize=16
+    ];
+
+    // ===== FLUJO =====
+    Inicio -> Entrada;
+    Entrada -> Proceso;
+    Proceso -> Salida;
+    Salida -> Fin;
+}
